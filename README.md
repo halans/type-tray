@@ -1,6 +1,7 @@
 # Type Tray
 
-A dependency-free, single-page interaction prototype for an iPhone-first glyph collector. It demonstrates search → drag into Favourites → tap to copy. It is not a native iOS app or a complete Unicode catalogue.
+A dependency-free, single-page app for a glyph collector. 
+It demonstrates search → drag into Favourites → tap to copy. It is not a complete Unicode catalogue.
 
 ## Run or deploy
 
@@ -20,14 +21,4 @@ Add a `[text, name, group, aliases]` record to `catalog` inside `index.html`. `t
 - A browser click on the saved `→` showed `Copied →`.
 - The embedded preview reported `This preview cannot save Favourites across reloads.` Device testing and standalone persistence testing remain to be done.
 
-## Recreate the package
 
-From the parent folder: `python3 -m zipfile -c type-tray-source.zip type-tray/index.html type-tray/README.md`. Verify with `python3 -m zipfile -t type-tray-source.zip`.
-
-## Duo layout study
-
-Run `python3 type-tray/build-duo.py` from the parent directory to regenerate `type-tray/duo.html` from `index.html`; do not edit the generated file. Serve `duo.html` the same way as the base page. Both use the same local storage key on the same origin. The browser pose controls simulate layout changes, not native APIs or exact device dimensions.
-
-Browser verification: `centigrade` returned `°C`. Synthetic touch pointer events dropped `∞` from the open library into the tray. After switching to Closed and then Tabletop, `∞` remained in the tray and `infinity` remained in the search field. A browser click on saved `∞` showed it in the Tabletop Last Copy stamp. Physical gesture, system bars and safe areas still need iPhone Duo testing.
-
-Recreate this package from the parent folder with `python3 -m zipfile -c type-tray-duo-source.zip type-tray/index.html type-tray/build-duo.py type-tray/duo.html type-tray/README.md`.
